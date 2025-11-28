@@ -1,0 +1,108 @@
+.community-card {
+  display: flex;
+  flex-direction: column;
+
+  /* Match EventCard width so they align nicely in the same row */
+  background: white;
+  flex: 0 0 260px;
+  width: 260px;
+  color: white !important;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+  border: 1px solid rgba(12, 20, 34, 0.08);
+  min-height: 300px;
+  transition: all 0.2s ease;
+}
+
+.community-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  border-color: var(--link);;
+}
+
+/* Media */
+.ccard__media {
+  height: 150px;
+  overflow: hidden;
+}
+.ccard__media img,
+.ccard__media-placeholder {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Body */
+.ccard__body {
+  flex: 1;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.ccard__title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 2px;
+  color: white !important;
+}
+
+.ccard__stats {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ccard__label {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: white !important;
+}
+.ccard__value {
+  margin-left: 6px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  color: white !important;
+}
+
+/* Footer with join button (same style language as EventCard) */
+.ccard__footer {
+  margin-top: auto;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.ccard__join-btn {
+  flex: 1;
+  background: var(--link);
+  color: white;
+  border: none;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.ccard__join-btn:hover {
+  background: var(--hover);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(125, 91, 166, 0.28);
+}
+.community-card:hover {
+  transform: translateY(-4px);
+  color: inherit;
+}

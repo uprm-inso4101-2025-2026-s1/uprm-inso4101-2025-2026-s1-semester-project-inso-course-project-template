@@ -1,0 +1,51 @@
+:pdf-page-size: Letter
+
+[cols="<,>", frame=none, grid=none, width=100%]
+|===
+|image:Introduction/Sections/upr-escudo.png[width=115]
+|image:Introduction/Sections/uprm-escudo.png[width=115]
+|===
+
+[.spacer%hardbreaks]
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+
+[.text-center]
+[.lead]*Esports Organizer* +
+*Third Milestone* +
+Prof. Marko Schütz
+
+[.spacer%hardbreaks]
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+{nbsp}
+
+[.text-center]
+Introduction to Software Engineering (INSO4101) +
+Section 080 +
+Professor Marko Schütz +
+Friday, November 28, 2025
+
+<<<
