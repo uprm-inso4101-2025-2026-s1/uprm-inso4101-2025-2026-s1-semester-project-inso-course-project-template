@@ -1,0 +1,906 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&display=swap");
+
+:root {
+  --top-offset: clamp(24px, 8vh, 96px);
+}
+
+/* ==========================================================================
+   DARK MODE
+   ========================================================================== */
+
+/* Dark mode using the .darkmode implementation on global.css instead of previous implementation with @media (prefers-color-scheme: dark)*/
+.dark-mode .player-profile {
+  background: var(--dark-gradient) !important;
+  color: #f5f5f5 !important;
+}
+.dark-mode .profile-hero-title {
+  color: var(--dark-container) !important;
+}
+.dark-mode .flag,
+.dark-mode .username,
+.dark-mode .bio,
+.dark-mode .chip,
+.dark-mode .achievements,
+.dark-mode .games-played {
+  background: var(--dark-container) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  color: #f5f5f5 !important;
+}
+.dark-mode .bio-counter {
+  color: rgba(245, 245, 245, 0.8) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+.dark-mode .games-played h2 {
+  color: #fff !important;
+}
+.dark-mode .game-card-content {
+  background: var(--dark-container) !important;
+}
+.dark-mode .game-card-title {
+  background: rgba(0, 0, 0, 0.85) !important;
+  color: #f5f5f5 !important;
+}
+.dark-mode .no-games-message {
+  color: rgba(245, 245, 245, 0.6) !important;
+}
+.dark-mode .add-game-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f5f5f5 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+.dark-mode .add-game-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+.dark-mode .game-modal {
+  background: var(--dark-container) !important;
+  color: #f5f5f5 !important;
+}
+.dark-mode .game-modal-item {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #f5f5f5 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.dark-mode .game-modal-item:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+.dark-mode .edit-select--chip,
+.dark-mode .edit-select--compact {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #f5f5f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.dark-mode .avatar-hint {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+.dark-mode .avatar-circle {
+  background-color: #847979 !important;
+}
+.dark-mode .avatar-circle.has-image {
+  background-color: transparent !important;
+}
+.dark-mode .player-profile .btn.primary {
+  background: #d72638 !important;
+  color: #fff !important;
+}
+.dark-mode .player-profile .btn.primary:hover {
+  background: #b01e2e !important;
+}
+
+/* ==========================================================================
+   PLAYER PROFILE
+   ========================================================================== */
+
+.player-profile {
+  --gap: 2rem;
+  color: #fff;
+  padding: 2rem;
+  padding-top: calc(var(--top-offset) + 60px);
+  min-height: 100svh;
+  background: var(--gradient);
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.2fr) minmax(340px, 1fr);
+  gap: var(--gap);
+  justify-items: center;
+  align-items: start;
+  grid-auto-rows: min-content;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   COLUMNS
+   ========================================================================== */
+
+.left-col {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 15px;
+}
+
+.profile-hero {
+  grid-column: 2;
+  grid-row: 1;
+}
+.games-played {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* ==========================================================================
+   PROFILE CARD
+   ========================================================================== */
+
+.profile-card {
+  width: fit-content;
+  height: fit-content;
+  margin-top: 2rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: center;
+  border-radius: 15px;
+  background: transparent;
+}
+
+.flag-and-name {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.flag {
+  background: var(--container);
+  width: clamp(70px, 12vw, 90px);
+  height: 75px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 50px;
+  position: relative;
+  z-index: 0;
+}
+
+.username {
+  background: var(--container);
+  width: clamp(200px, 60vw, 255px);
+  max-width: 100%;
+  height: 75px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   BIOGRAPHY
+   ========================================================================== */
+
+.bio {
+  background: var(--container);
+  width: clamp(260px, 90vw, 353px);
+  max-width: 100%;
+  box-sizing: border-box;
+  height: 248px;
+  border-radius: 15px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-family: var(--font-body);
+  color: #fff;
+  line-height: 1.45;
+  font-size: 16px;
+  margin: 0.3rem 0;
+  position: relative;
+  text-align: left;
+  z-index: 1;
+}
+
+.bio-counter {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 0.78rem;
+  color: #aeb9d1;
+  background: rgba(0, 0, 0, 0.18);
+  padding: 2px 6px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   CHIPS (years active + role)
+   ========================================================================== */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.chip {
+  width: clamp(140px, 45vw, 172.5px);
+  height: 75px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--container);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  border-radius: 15px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   ACTIONS (buttons)
+   ========================================================================== */
+
+.actions {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.player-profile .btn {
+  font-family: "Ubuntu", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+  transition: background 0.2s ease, transform 0.1s ease, filter 0.2s ease;
+}
+
+.player-profile .btn.primary {
+  background: var(--link);
+}
+.player-profile .btn.primary:hover {
+  background: var(--hover);
+}
+.player-profile .btn.primary:active {
+  background: var(--hover);
+  box-shadow: inset 0 2px 30px rgba(0, 0, 0, 0.4);
+}
+
+.player-profile .btn.success {
+  background: rgba(34, 197, 94, 0.18) !important;
+}
+.player-profile .btn.success:hover {
+  background: rgba(34, 197, 94, 0.3) !important;
+}
+.player-profile .btn.success:active {
+  background: rgba(34, 197, 94, 0.3) !important;
+  box-shadow: inset 0 2px 30px rgba(0, 0, 0, 0.4);
+}
+
+.player-profile .btn.secondary {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+.player-profile .btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+.player-profile .btn.secondary:active {
+  background: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 2px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+
+.profile-hero {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  justify-items: center;
+}
+
+/* Oversized title */
+.profile-hero-title {
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 75px;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--container);
+  margin: 0 0 -2.25rem 0;
+}
+
+/* ==========================================================================
+   PROFILE PICTURE
+   ========================================================================== */
+
+.avatar-circle {
+  width: min(65vw, 500px);
+  aspect-ratio: 1/1;
+  border-radius: 999px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background-color: #a5abb3;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid #000000;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.2s ease, transform 0.12s ease, filter 0.2s ease;
+}
+.avatar-circle:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+.avatar-circle.has-image {
+  background-color: transparent;
+}
+
+.avatar-hint {
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.2;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.avatar-badge {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 160px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+  user-select: none;
+  pointer-events: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+/* ==========================================================================
+   GAMES LIST (right column)
+   ========================================================================== */
+
+.games-played {
+  background: var(--container);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 15px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 24px;
+  align-items: center;
+  justify-self: center;
+  width: 320px;
+  max-height: 773px;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Custom scrollbar */
+.games-played::-webkit-scrollbar {
+  width: 8px;
+}
+.games-played::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+.games-played::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+.games-played::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.games-played h2 {
+  margin: 0 0 0.5rem 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  text-align: center;
+}
+
+.user-games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.game-card-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--container);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-card-content:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.game-card-image {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.3);
+  font-family: var(--font-heading);
+}
+
+.game-card-title {
+  padding: 12px 16px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.remove-game-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e11d48;
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.1s ease;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.remove-game-btn:hover {
+  background: #be123c;
+  transform: scale(1.1);
+}
+
+.remove-game-btn:active {
+  transform: scale(0.95);
+}
+
+.no-games-message {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.add-game-btn {
+  width: 100%;
+  padding: 12px 16px;
+  margin-top: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.add-game-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.add-game-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Game Selection Modal */
+.game-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.game-modal {
+  background: var(--container);
+  border-radius: 15px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.game-modal h3 {
+  margin: 0 0 1.5rem 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.game-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.game-modal-item {
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  text-align: left;
+}
+
+.game-modal-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(4px);
+}
+
+.game-modal-close {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.game-modal-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================================================
+   EDITABLE
+   ========================================================================== */
+
+.editable {
+  position: relative;
+}
+
+.display-layer {
+  pointer-events: auto;
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+}
+
+.edit-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: inherit;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  border: none;
+  outline: none;
+}
+
+.edit-select--chip,
+.edit-select--compact {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  height: 50%;
+  padding: 0 1.5rem 0 0.5rem;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eaf0ff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: center;
+  font-family: var(
+    --font-body,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif
+  );
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.bio.editable .edit-layer {
+  resize: none;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .player-profile {
+    grid-template-columns: 0.9fr 1.1fr 0.9fr;
+  }
+}
+
+@media (max-width: 1450px) {
+  .player-profile {
+    grid-template-columns: 1fr;
+    padding-top: calc(var(--top-offset) + 30px);
+    justify-items: center;
+  }
+
+  .left-col,
+  .profile-hero,
+  .games-played {
+    grid-column: 1;
+  }
+  
+  .profile-hero {
+    grid-row: 2;
+    margin-bottom: clamp(16px, 5vw, 32px);
+  }
+
+  .games-played {
+    grid-row: 3;
+    margin-top: 24px;
+    justify-self: center;
+  }
+  .bio {
+    width: min(353px, 100%);
+  }
+
+  .avatar-circle { 
+    width:min(75vw, 400px); 
+  }
+
+  .profile-hero-title { 
+    font-size: 65px; transform: translateY(-5px); 
+  }
+
+  .avatar-hint { 
+    font-size: 20px; 
+  }
+
+  .avatar-badge { 
+    width: 120px; 
+  }
+
+  .games-played {
+    height: 550px;
+  }
+
+}
+
+@media (max-width: 600px) {
+  .player-profile {
+    overflow-x: hidden;
+    padding: 1rem;
+  }
+  .games-played {
+    width: 100%;
+  }
+  .avatar-circle {
+    width: min(80vw, 300px);
+  }
+
+  .profile-card,
+  .games-played {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .chips { 
+    width: 353px; 
+  }
+
+  .avatar-hint { 
+    font-size: 16px; 
+  }
+  
+  .avatar-badge { 
+    width: 75px; 
+  }
+}
+
+.bio .display-layer { 
+  text-align: left; 
+}
+.edit-layer--center { 
+  text-align: center; 
+}
+
+/* ==========================================================================
+   UNIFIED BORDERS + VALIDATION
+   ========================================================================== */
+
+.username input:invalid { 
+  border: 2px solid #e11d48; 
+}
+
+.ach-nav-btn {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+/* ==========================================================================
+   PARTICIPATED EVENTS
+   ========================================================================== */
+
+.participated-events {
+  position: relative;
+  margin-top: 25px;
+  background: var(--light-container);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 15px;
+  padding: 1.25rem 1.25rem 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.events-title-center {
+  text-align: center;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  color: var(--text, rgba(255, 255, 255, 0.87));
+  margin-bottom: 1rem;
+}
+
+.events-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.events-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.event-item {
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.event-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.event-name {
+  display: block;
+  font-size: 1rem;
+  color: var(--text, rgba(255, 255, 255, 0.87));
+  word-break: break-word;
+}
+
+.no-events {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  padding: 1rem;
+  font-style: italic;
+}
+
+/* Dark mode for participated events */
+.dark-mode .participated-events {
+  background: var(--dark-container) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark-mode .events-title-center {
+  color: #fff !important;
+}
+
+.dark-mode .event-item {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark-mode .event-item:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.dark-mode .event-name {
+  color: #f5f5f5 !important;
+}
+
+.dark-mode .no-events {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
